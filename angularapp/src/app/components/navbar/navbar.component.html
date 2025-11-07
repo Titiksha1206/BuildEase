@@ -1,0 +1,81 @@
+<nav class="navbar-wrapper">
+    <div class="navbar-company">
+        <a routerLink='/' class="logo-text"> BuildEase </a>
+    </div>
+
+    <div class="navbar-navigation">
+        
+        <!-- 1. Display User Info Chip -->
+        <div *ngIf="isLoggedIn" class="user-details-chip">
+            <span class="username">{{ userName }}</span> / <span class="role">{{ userRole }}</span>
+        </div>
+
+        <!-- 2. Conditional Link Rendering -->
+        <div class="nav-links" *ngIf="isLoggedIn">
+            
+            <!-- ADMIN & USER HOME -->
+            <a class="nav-link" (click)="navigate('/home')">Home</a>
+            
+            <!-- ADMIN LINKS -->
+            <ng-container *ngIf="isAdmin">
+                <a class="nav-link" (click)="navigate('/adminInsights')">Insights</a>
+            </ng-container>
+            
+            
+            <!-- MATERIALS DROPDOWN (For both Admin and User) -->
+            <div class="dropdown" (mouseenter)="showMaterialsDropdown = true" (mouseleave)="showMaterialsDropdown = false">
+                <span class="nav-link dropdown-toggle">Materials</span>
+                
+                <div *ngIf="showMaterialsDropdown" class="dropdown-menu">
+                    <ng-container *ngIf="isAdmin">
+                        <a class="dropdown-item" (click)="navigate('/adminMaterial')">Add Material</a>
+                        <a class="dropdown-item" (click)="navigate('/adminViewMaterial')">View Materials</a>
+                    </ng-container>
+                    
+                    <ng-container *ngIf="isUser">
+                         <a class="dropdown-item" (click)="navigate('/userviewmaterial')">View Materials</a>
+                         <a class="dropdown-item" (click)="navigate('/userrequests/my')">My Requests</a> <!-- Assuming route /userrequests/my for user requests -->
+                    </ng-container>
+                </div>
+            </div>
+
+            <ng-container *ngIf="isAdmin">
+                <a class="nav-link" (click)="navigate('/adminViewAppliedReq')">Requests</a>
+                <a class="nav-link" (click)="navigate('/adminViewFeedback')">Feedbacks</a>
+            </ng-container>
+            
+            <!-- USER LINKS -->
+            <ng-container *ngIf="isUser">
+                <!-- Feedback Dropdown -->
+                <div class="dropdown" (mouseenter)="showFeedbackDropdown = true" (mouseleave)="showFeedbackDropdown = false">
+                    <span class="nav-link dropdown-toggle">Feedback</span>
+                    <div *ngIf="showFeedbackDropdown" class="dropdown-menu">
+                        <a class="dropdown-item" (click)="navigate('/useraddfeedback')">Post Feedback</a>
+                        <a class="dropdown-item" (click)="navigate('/userviewfeedback')">My Feedbacks</a>
+                    </div>
+                </div>
+            </ng-container>
+        </div>
+        
+        <!-- 3. Logout Button (When Logged In) -->
+        <button *ngIf="isLoggedIn" class="logout-button btn" (click)="confirmLogout()">Logout</button>
+        
+        <!-- 4. Logged Out Links -->
+        <div class="nav-links" *ngIf="!isLoggedIn">
+            <a routerLink="/signup" class="nav-link">Sign Up</a>
+            <a routerLink="/login" class="nav-link">Login</a>
+        </div>
+    </div>
+</nav>
+
+
+
+<div *ngIf="showLogoutPopup" class="popup-overlay">
+    <div class="popup-box logout-confirm-box">
+        <p class="popup-message">Are you sure you want to logout?</p>
+        <div class="popup-actions">
+            <button class="btn btn-confirm-logout" (click)="logoutConfirmed()">Yes, Logout</button>
+            <button class="btn btn-cancel-logout" (click)="cancelLogout()">Cancel</button>
+        </div>
+    </div>
+</div>

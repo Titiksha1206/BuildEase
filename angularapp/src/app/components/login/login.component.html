@@ -1,0 +1,41 @@
+<div class="login-outer-container">
+  <div class="login-background">
+    <span class="login-bg-title">BuildEase</span>
+  </div>
+  <div class="login-form-wrapper">
+    <div class="login-form-card">
+
+      <form #loginForm="ngForm" (ngSubmit)="submit(loginForm)">
+        <h2>Login</h2>
+
+        <!-- Display General Login Error Message -->
+        <!-- <div *ngIf="errorMessage" class="general-error-message">
+          {{ errorMessage }}
+        </div> -->
+        <div class="input-group">
+          <label for="email-input">Email<span class="required-star">*</span></label>
+          <input type="email" id="email-input" name="email" required ngModel [(ngModel)]="log.email" #er="ngModel"
+            pattern="^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,4}$" placeholder="Enter Email">
+
+          <div class="error-message" *ngIf="(er.invalid && (er.dirty || er.touched)) || (er.invalid && formSubmitted)">
+            <p *ngIf="er.hasError('required')">Email is required</p>
+            <p *ngIf="er.hasError('pattern')">Please enter a valid email address</p>
+          </div>
+        </div>
+        <div class="input-group">
+          <label for="password-input">Password<span class="required-star">*</span></label>
+          <input type="password" id="password-input" name="password" required ngModel [(ngModel)]="log.password"
+            #pr="ngModel" minlength="6" placeholder="Enter Password">
+          <div class="error-message" *ngIf="(pr.invalid && (pr.dirty || pr.touched)) || (pr.invalid && formSubmitted)">
+            <p *ngIf="pr.hasError('required')">Password is required</p>
+            <p *ngIf="pr.hasError('minlength')">Password must be at least 6 characters</p>
+          </div>
+        </div>
+        <button type="submit" class="login-btn">Login</button>
+        <div class="footer-link">
+          Don't have an account? <a routerLink="/signup">Signup</a>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

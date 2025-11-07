@@ -1,0 +1,104 @@
+<div class="login-outer-container">
+  <div class="login-background">
+    <!-- Background image content (reused from login) -->
+    <span class="login-bg-title">BuildEase</span>
+  </div>
+
+  <!-- Display General API Error Message -->
+  <div *ngIf="errorMessage" class="general-error-message">
+    {{ errorMessage }}
+  </div>
+
+  <form #signUpForm="ngForm" (ngSubmit)="signUp(signUpForm)">
+  <!-- Username -->
+  <div class="input-group">
+    <label for="username">Username<span class="required-star">*</span></label>
+    <input type="text" placeholder="Username" name="username" #ur="ngModel" required ngModel
+      [(ngModel)]="newLogin.username" pattern="[a-zA-Z0-9_-]{3,}" minlength="3">
+
+    <div class="error-message" *ngIf="(ur.invalid && (ur.dirty || ur.touched)) || (ur.invalid && formSubmitted)">
+      <p *ngIf="ur.hasError('required')">Username is required.</p>
+      <p *ngIf="ur.hasError('pattern') || ur.hasError('minlength')">Enter a minimum 3 alphanumeric characters.</p>
+    </div>
+  </div>
+
+  <!-- Email -->
+  <div class="input-group">
+    <label for="email">Email<span class="required-star">*</span></label>
+    <input type="email" placeholder="Email" name="email" #er="ngModel" required ngModel [(ngModel)]="newLogin.email"
+      attern="^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.com$">
+
+    <div class="error-message" *ngIf="(er.invalid && (er.dirty || er.touched)) || (er.invalid && formSubmitted)">
+      <p *ngIf="er.hasError('required')">Email is required.</p>
+      <p *ngIf="er.hasError('pattern')">Please enter a valid email address.</p>
+    </div>
+  </div>
+
+  <!-- Mobile Number -->
+  <div class="input-group">
+    <label for="mobileNumber">Mobile Number<span class="required-star">*</span></label>
+    <input type="text" placeholder="Mobile Number" name="mobileNumber" #nr="ngModel" required ngModel
+      [(ngModel)]="newLogin.mobileNumber" pattern="^[0-9]{10}$" maxlength="10">
+
+    <div class="error-message" *ngIf="(nr.invalid && (nr.dirty || nr.touched)) || (nr.invalid && formSubmitted)">
+      <p *ngIf="nr.hasError('required')">Mobile number is required.</p>
+      <p *ngIf="nr.hasError('pattern')">Mobile number must be 10 digits.</p>
+    </div>
+  </div>
+
+  <!-- Password -->
+  <div class="input-group">
+    <label for="password">Password<span class="required-star">*</span></label>
+    <input type="password" placeholder="Password" name="password" #pr="ngModel" required ngModel
+      [(ngModel)]="newLogin.password" pattern="^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{6,}$">
+
+    <div class="error-message" *ngIf="(pr.invalid && (pr.dirty || pr.touched)) || (pr.invalid && formSubmitted)">
+      <p *ngIf="pr.hasError('required')">Password is required.</p>
+      <p *ngIf="pr.hasError('pattern')">Password must contain 1 capital letter, 1 lowercase letter, 1 special
+        character, 1 digit, and be at least 6 characters long.</p>
+    </div>
+  </div>
+
+  <!-- Confirm Password -->
+  <div class="input-group">
+    <label for="confirmPassword">Confirm Password<span class="required-star">*</span></label>
+    <input type="password" placeholder="Confirm Password" name="confirmPassword" #cpr="ngModel" required ngModel
+      [(ngModel)]="newLogin.confirmPassword">
+
+    <div class="error-message" *ngIf="cpr.hasError('required') && (cpr.dirty || cpr.touched || formSubmitted)">
+      <p>Confirm password is required.</p>
+    </div>
+    <!-- Password Mismatch Error -->
+    <div class="error-message" *ngIf="newLogin.password !== newLogin.confirmPassword && cpr.value">
+      <p>Password doesn't matched!</p>
+    </div>
+  </div>
+
+  <!-- Select Role -->
+  <div class="input-group">
+    <label for="role">Select Role<span class="required-star">*</span></label>
+    <select required [(ngModel)]="newLogin.userRole" name="userRole" #rrp="ngModel">
+      <option value="" disabled selected>Select Role</option>
+      <option value="Admin">Admin</option>
+      <option value="User">User</option>
+    </select>
+    <div class="error-message" *ngIf="rrp.hasError('required') && (rrp.dirty || rrp.touched || formSubmitted)">
+      <p>Role is required</p>
+    </div>
+  </div>
+
+  <button type="submit" class="signup-btn">Signup</button>
+
+  <div class="signin-link footer-link">
+    Already have an account? <a routerLink="/login">Login</a>
+  </div>
+  </form>
+</div>
+
+<!-- Custom Success Modal (User Registration is successful) -->
+<div *ngIf="showSuccessModal" class="popup-overlay">
+  <div class="popup-box success-box">
+    <h3 class="popup-message">User Registration is successful!</h3>
+    <button class="btn btn-ok" (click)="onModalOk()">OK</button>
+  </div>
+</div>

@@ -1,0 +1,86 @@
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: white;
+}
+
+.hero {
+    position: relative;
+    background-image: url('angularapp/src/assets/images/homepage.webp'); /* Replace with your image path */
+    background-size: cover;
+    background-position: center;
+    height: 370px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.hero-overlay {
+    background: rgba(36, 36, 36, 0.62);
+    color: #fff;
+    text-align: center;
+    padding: 3px 15px;
+    border-radius: 9px;
+    position: relative;
+    z-index: 1;
+}
+
+.divider {
+    width: 100%;
+    height: 2px;
+    background: #ccc;
+    margin-top: -30px; /* Pull up to create overlap with welcome-card */
+}
+
+.welcome-card {
+    position: relative;
+    z-index: 2;
+    background: #ffffff9f;
+    padding: 26px 15px;
+    max-width: 560px;
+    box-shadow: 0 8px 30px rgba(115, 115, 115, 0.13);
+    border-radius: 24px;
+    text-align: center;
+    margin: -37px auto 15px auto; /* Pulls card up into hero image */
+}
+
+.welcome-card h2 {
+    margin-top: 0;
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+footer {
+    display: flex;
+    justify-content: center;
+    margin: 36px 0 18px 0;
+}
+
+.contact-card {
+    background: #23132c;
+    color: #fff;
+    padding: 22px 44px;
+    border-radius: 16px;
+    text-align: center;
+    box-shadow: 0 3px 10px rgba(29,29,29,0.10);
+}
+
+.contact-card h3 {
+    margin: 0 0 8px 0;
+}
+
+.contact-card a{
+    color: #fff;
+    text-decoration: none;
+}
+.section-divider {
+    border: none;
+    height: 2px;
+    max-width: 700px;
+    margin: 32px auto;
+    background: linear-gradient(90deg, #ead3f7, #fbe9ed, #d3eaf7);
+    border-radius: 2px;
+    opacity: 0.7;
+  }
+  

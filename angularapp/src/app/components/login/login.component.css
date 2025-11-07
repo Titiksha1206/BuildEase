@@ -1,0 +1,183 @@
+/* Outer Container */
+.login-outer-container {
+  display: flex;
+  height: 100vh;
+  font-family: 'Segoe UI', Tahoma, sans-serif;
+  overflow: hidden;
+}
+
+/* Left Side Background */
+.login-background {
+  flex: 1;
+  background: url('angularapp/src/assets/images/background.webp') no-repeat center center;
+  background-size: cover;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.login-bg-title {
+  font-size: 3rem;
+  font-weight: 700;
+  color: #fff;
+  text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.4);
+  text-align: center;
+}
+
+/* Right Side Form Wrapper */
+.login-form-wrapper {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #f8f9fa;
+  padding: 20px;
+  overflow-y: auto;
+}
+
+/* Form Card */
+.login-form-card {
+  width: 100%;
+  max-width: 400px;
+  background: #fff;
+  padding: 30px;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 500px;
+  transition: box-shadow 0.3s ease;
+}
+
+.login-form-card:hover {
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+}
+
+/* Form Title */
+.login-form-card h2 {
+  text-align: center;
+  margin-bottom: 20px;
+  font-size: 1.8rem;
+  color: #333;
+}
+
+/* General Error Message */
+.general-error-message {
+  color: #dc3545;
+  font-size: 14px;
+  text-align: center;
+  margin-bottom: 10px;
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+/* Input Groups */
+.input-group {
+  margin-bottom: 15px;
+  display: flex;
+  flex-direction: column;
+}
+
+.input-group label {
+  font-weight: 600;
+  margin-bottom: 6px;
+  color: #444;
+}
+
+.input-group input {
+  width: 100%;
+  padding: 10px;
+  font-size: 14px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  outline: none;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.input-group input:focus {
+  border-color: #fd1d1d;
+  box-shadow: 0 0 8px rgba(253, 29, 29, 0.4);
+}
+
+/* Error Messages */
+.error-message {
+  color: #dc3545;
+  font-size: 13px;
+  margin-top: 4px;
+  min-height: 18px;
+  animation: fadeIn 0.3s ease-in-out;
+}
+.required-star {
+  color: #ff4c4c;
+  margin-left: 4px;
+}
+
+/* Login Button */
+.login-btn {
+  width: 100%;
+  padding: 12px;
+  background-color: rgba(131, 58, 180, 1);
+  color: #fff;
+  font-size: 16px;
+  font-weight: 600;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  margin-top: 10px;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.login-btn:hover {
+  transform: translateY(-1px);
+}
+
+/* Footer Link */
+.footer-link {
+  text-align: center;
+  margin-top: 15px;
+  font-size: 14px;
+}
+
+.footer-link a {
+  color: #28a745;
+  text-decoration: none;
+  transition: text-decoration 0.3s ease;
+}
+
+.footer-link a:hover {
+  text-decoration: underline;
+}
+
+/* Fade-in Animation */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .login-outer-container {
+    flex-direction: column;
+  }
+
+  .login-background {
+    height: 200px;
+    background-size: cover;
+  }
+
+  .login-form-wrapper {
+    padding: 20px;
+  }
+
+  .login-form-card {
+    height: auto;
+    min-height: unset;
+  }
+}

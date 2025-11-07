@@ -1,0 +1,130 @@
+.form-container {
+    max-width: 400px;
+    margin: 20px auto;
+    padding: 20px;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    font-family: 'Arial', sans-serif;
+  }
+  
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+  }
+  
+  .header h2 {
+    color: rgba(131, 58, 180, 1);
+    font-size: 20px;
+    font-weight: bold;
+  }
+  
+  .back-btn {
+    background-color: rgba(131, 58, 180, 1);
+    color: #fff;
+    border: none;
+    padding: 5px 15px;
+    border-radius: 5px;
+    font-size: 15px;
+    cursor: pointer;
+  }
+  
+  label {
+    display: block;
+    font-size: 15px;
+    margin-bottom: 7px;
+    color: #333;
+  }
+  
+  .required-star {
+    color: red;
+  }
+  
+  input[type="text"],
+  input[type="number"],
+  input[type="date"],
+  select,
+  textarea {
+    width: 100%;
+    padding: 10px 14px;
+    border: 1px solid #ccc;
+    border-radius: 26px;
+    font-size: 15px;
+    outline: none;
+    margin-bottom: 15px;
+    box-sizing: border-box;
+  }
+
+  select:focus{
+    border-color: #fd1d1d; 
+    box-shadow: 0 0 8px rgba(253, 29, 29, 0.4);
+  }
+  
+  .error, .alert {
+    font-size: 12px;
+    color: red;
+    margin-bottom: 10px;
+  }
+  
+  button[type="submit"] {
+    width: 100%;
+    padding: 12px;
+    background-color: rgba(131, 58, 180, 1);
+    color: #fff;
+    font-size: 15px;
+    font-weight: bold;
+    border: none;
+    border-radius: 26px;
+    cursor: pointer;
+    transition: background 0.3s ease;
+  }
+  /* Popup Overlay */
+.popup {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background-color: #ffffff;
+  padding: 20px 30px;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  text-align: center;
+  z-index: 9999;
+  max-width: 350px;
+  width: 90%;
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+/* Popup Message */
+.popup p {
+  font-size: 15px;
+  color: #333;
+  margin-bottom: 15px;
+  font-weight: 500;
+}
+
+/* Button Styling */
+.popup button {
+  background-color: #28a745; 
+  color: #fff;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 5px;
+  font-size: 15px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+/* Fade-in Animation */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -60%);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%);
+  }
+}

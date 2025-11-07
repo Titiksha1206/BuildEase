@@ -1,0 +1,245 @@
+/* Body */
+body {
+  background: #f7f7f7;
+  margin: 0;
+  font-family: Arial, sans-serif;
+  overflow-x: hidden;
+}
+
+/* Outer Container */
+.login-outer-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 20px;
+  gap: 40px; /* ✅ Space between image and form */
+  box-sizing: border-box;
+}
+.required-star {
+  color: #ff4c4c;
+  margin-left: 4px;
+}
+
+/* Left Side Background */
+.login-background {
+  width: 400px;
+  min-height: 116vh;
+  border-radius: 12px 0 0 12px;
+  overflow: hidden;
+  background: url('angularapp/src/assets/images/background.webp') center center/cover no-repeat;
+  box-shadow: 0 4px 30px rgba(44, 62, 80, 0.16);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.login-bg-title {
+  color: #fff;
+  font-size: 2.4rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-shadow: 0 2px 24px rgba(0, 0, 0, 0.4);
+  text-align: center;
+}
+
+/* Right Side Form Wrapper */
+.login-form-wrapper {
+  width: 340px;
+  background: #fff;
+  box-shadow: 0 4px 30px rgba(44, 62, 80, 0.12);
+  border-radius: 12px;
+  padding: 30px 26px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Form Card */
+.login-form-card {
+  width: 100%;
+}
+
+/* Form Title */
+.login-form-card h2 {
+  font-size: 1.3rem;
+  text-align: center;
+  margin-bottom: 18px;
+  font-weight: 600;
+}
+
+/* Input Groups */
+.input-group {
+  margin-bottom: 14px;
+  display: flex;
+  flex-direction: column;
+}
+
+.input-group label {
+  margin-bottom: 6px;
+  font-weight: 500;
+  color: #333;
+}
+
+.input-group input,
+.input-group select {
+  width: 100%;
+  padding: 10px 12px;
+  font-size: 1rem;
+  border-radius: 8px;
+  border: 1px solid #dadada;
+  background: #f9f9f9;
+  outline: none;
+  transition: border 0.2s ease, box-shadow 0.2s ease;
+}
+
+.input-group input:focus,
+.input-group select:focus {
+  border-color: #fd1d1d;
+  box-shadow: 0 0 8px rgba(253, 29, 29, 0.4);
+}
+
+/* Error Messages */
+.error-message p {
+  margin: 4px 0;
+  color: #eb4335;
+  font-size: 0.95rem;
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+.general-error-message {
+  margin-bottom: 12px;
+  color: #eb4335;
+  font-size: 0.97rem;
+  text-align: center;
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+/* Signup Button */
+.signup-btn {
+  background: rgba(131, 58, 180, 1);
+  color: #fff;
+  width: 100%;
+  padding: 10px 0;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  margin-top: 12px;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.signup-btn:hover {
+  transform: translateY(-1px);
+}
+
+/* Signin Link */
+.signin-link {
+  text-align: center;
+  margin-top: 7px;
+  font-size: 0.99rem;
+  color: #847f97;
+}
+
+.signin-link a {
+  color: #28a745;
+  text-decoration: none;
+  margin-left: 4px;
+  transition: 0.3s ease;
+}
+
+.signin-link a:hover {
+  text-decoration: underline;
+}
+
+/* Popup Modal */
+.popup-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(30, 30, 41, 0.26);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.popup-box.success-box {
+  background-color: white;
+  padding: 20px 30px;
+  border-radius: 12px;
+  box-shadow: 0 4px 30px rgba(44, 62, 80, 0.16);
+  text-align: center;
+  animation: fadeInScale 0.4s ease-in-out;
+}
+
+.popup-message {
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin-bottom: 15px;
+  color: #28a745;
+}
+
+.btn.btn-ok {
+  background-color: #28a745;
+  color: white;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.btn.btn-ok:hover {
+  background-color: #15326e;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInScale {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .login-outer-container {
+    flex-direction: column;
+    gap: 20px; /* ✅ Space between image and form on mobile */
+    padding: 10px;
+  }
+
+  .login-background {
+    width: 100%;
+    min-height: 200px;
+    border-radius: 12px 12px 0 0;
+  }
+
+  .login-form-wrapper {
+    width: 100%;
+    border-radius: 0 0 12px 12px;
+    padding: 20px;
+  }
+}
